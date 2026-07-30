@@ -1,3 +1,4 @@
+const fs = require("fs");
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -5,6 +6,12 @@ const dotenv = require('dotenv');
 const path = require('path');
 
 dotenv.config();
+
+const uploadPath = path.join(__dirname, "uploads");
+
+if (!fs.existsSync(uploadPath)) {
+  fs.mkdirSync(uploadPath, { recursive: true });
+}
 
 const app = express();
 
